@@ -1,0 +1,16 @@
+{
+  "name": "OmniLaunch Marketing",
+  "short_name": "OmniLaunch",
+  "description": "Lead Generation & Growth Systems for Ethiopian Businesses",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "icons": [
+    {
+      "src": "/omni-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

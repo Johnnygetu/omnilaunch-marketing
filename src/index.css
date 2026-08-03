@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-navy-950 text-ink-0 font-body antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 203, 5, 0.28);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #070d18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2c4a;
+  border-radius: 999px;
+  border: 3px solid #070d18;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #25406a;
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-6 sm:px-8 lg:px-14;
+  }
+
+  .eyebrow {
+    @apply mb-5 inline-flex items-center gap-2.5 font-mono text-[12.5px] uppercase tracking-[0.16em] text-gold-400;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-[22px] bg-gold-400;
+  }
+  .eyebrow-center {
+    @apply justify-center;
+  }
+
+  .lede {
+    @apply max-w-[640px] text-[clamp(16px,1.6vw,19px)] text-ink-300;
+  }
+
+  .h-display {
+    @apply font-display font-semibold leading-[1.06] tracking-[-0.01em] text-ink-0;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2.5 rounded-full border font-mono text-[13px] uppercase tracking-[0.06em] px-6 py-3.5 transition-all duration-300 ease-smooth;
+  }
+  .btn-primary {
+    @apply border-gold-400 bg-gold-400 text-navy-950 hover:-translate-y-0.5 hover:bg-gold-300 hover:shadow-[0_12px_30px_rgba(255,203,5,0.3)];
+  }
+  .btn-ghost {
+    @apply border-navy-600 text-ink-0 hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-300;
+  }
+
+  .card {
+    @apply rounded-card border border-navy-700 bg-navy-800 p-8 transition-all duration-300 ease-smooth hover:-translate-y-1.5 hover:border-gold-600 hover:bg-navy-850;
+  }
+  .card-icon {
+    @apply mb-5 flex h-11 w-11 items-center justify-center rounded-[10px] bg-gold-400/10 text-gold-400;
+  }
+
+  .nav-link {
+    @apply relative font-mono text-[12.5px] uppercase tracking-[0.08em] text-ink-500 transition-colors duration-200 hover:text-ink-0;
+  }
+
+  .field-label {
+    @apply font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-500;
+  }
+  .field-input {
+    @apply mt-2 w-full rounded-lg border border-navy-700 bg-navy-900 px-3.5 py-3 font-body text-sm text-ink-0 placeholder:text-ink-600 transition-colors duration-200 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/20;
+  }
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.22, 0.9, 0.3, 1),
+    transform 0.8s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.9, 0.3, 1),
+    transform 0.7s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.04s; }
+.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.12s; }
+.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.20s; }
+.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.28s; }
+.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.36s; }
+.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.44s; }
+.reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 0.52s; }
+.reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 0.60s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, .reveal, .reveal-stagger > * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }
+}
+
+/* Keyframes */
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes flypath {
+  0% { offset-distance: 0%; opacity: 0; }
+  5% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.7; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(22px) scale(1.08); }
+}
+@keyframes float-dust-slow {
+  0% { transform: translateY(0) translateX(0); opacity: 0.2; }
+  50% { transform: translateY(-25px) translateX(12px); opacity: 0.6; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+}
+
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+.animate-float-reverse { animation: float-reverse 12s ease-in-out infinite; }
+.animate-dust-1 { animation: float-dust-slow 8s ease-in-out infinite; }
+.animate-dust-2 { animation: float-dust-slow 11s ease-in-out infinite 2s; }
+.animate-dust-3 { animation: float-dust-slow 14s ease-in-out infinite 4s; }
+.animate-fade-in-up { animation: fade-in-up 0.7s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+.trajectory-path {
+  fill: none;
+  stroke: #ffcb05;
+  stroke-width: 1.4;
+  opacity: 0.5;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: draw 2.6s cubic-bezier(0.22, 0.9, 0.3, 1) forwards 0.3s;
+}
+.trajectory-dot {
+  fill: #ffe066;
+  offset-path: path('M -40 480 C 220 420, 380 300, 560 260 S 900 120, 1220 60');
+  animation: flypath 6s linear infinite 2.6s;
+  opacity: 0;
+}
+.trail-dust circle {
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(100deg, #ffe066, #e6b400);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-glow {
+  background-image:
+    linear-gradient(rgba(37, 64, 106, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 64, 106, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+/* ===== Glassmorphism ===== */
+.glass {
+  background: linear-gradient(135deg, rgba(18, 31, 54, 0.7), rgba(11, 22, 38, 0.5));
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.glass-hover {
+  transition: border-color 0.4s cubic-bezier(0.22, 0.9, 0.3, 1),
+    transform 0.4s cubic-bezier(0.22, 0.9, 0.3, 1),
+    background 0.4s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.glass-hover:hover {
+  border-color: rgba(255, 203, 5, 0.35);
+  transform: translateY(-6px);
+}
+
+/* ===== Gradient border (animated) ===== */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(135deg, rgba(18, 31, 54, 0.8), rgba(11, 22, 38, 0.6));
+  border-radius: 16px;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 203, 5, 0.4), rgba(37, 64, 106, 0.2) 50%, rgba(255, 203, 5, 0.15));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===== Mesh gradient depth ===== */
+.mesh-bg {
+  background-color: #070d18;
+  background-image:
+    linear-gradient(90deg, #000000 0%, #050a14 28%, #0b1626 60%, #121f36 82%, #1a2c4a 100%),
+    radial-gradient(at 12% 8%, rgba(255, 203, 5, 0.12) 0px, transparent 50%),
+    radial-gradient(at 88% 4%, rgba(37, 64, 106, 0.45) 0px, transparent 50%),
+    radial-gradient(at 75% 88%, rgba(255, 203, 5, 0.08) 0px, transparent 50%);
+  background-blend-mode: normal, screen, screen, screen;
+}
+
+/* ===== Marquee ===== */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ===== Spotlight (cursor glow on cards) ===== */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 203, 5, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ===== Animated bars (growth chart) ===== */
+@keyframes grow-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(var(--bar-scale, 1)); }
+}
+.grow-bar {
+  transform-origin: bottom;
+  animation: grow-bar 1.2s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+/* ===== Animated line draw for dashboard ===== */
+@keyframes dash-fill {
+  to { stroke-dashoffset: 0; }
+}
+.dash-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: dash-fill 2s cubic-bezier(0.22, 0.9, 0.3, 1) forwards 0.4s;
+}
+
+/* ===== Number ticker fade ===== */
+@keyframes count-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-fade { animation: count-fade 0.4s ease both; }
+
+/* ===== Glow orb ===== */
+.glow-orb {
+  background: radial-gradient(circle, rgba(255, 203, 5, 0.22), transparent 70%);
+  filter: blur(40px);
+}
+
+/* ===== Pulse dot (live indicator) ===== */
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 203, 5, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 203, 5, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 203, 5, 0); }
+}
+.live-dot {
+  animation: live-pulse 2s infinite;
+}
+
+/* ===== Shimmer text for marquee items ===== */
+@keyframes shimmer-text {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ===== Aurora sweep for CTA ===== */
+.aurora {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 203, 5, 0.08) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-text 6s linear infinite;
+  pointer-events: none;
+}
