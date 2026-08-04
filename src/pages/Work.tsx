@@ -103,7 +103,7 @@ export function Work() {
       {/* Case study hero */}
       <section className="px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
-          <Reveal>
+          <Reveal direction="scale">
             <div className="gradient-border p-1.5">
               <div className="grid gap-14 rounded-[14px] bg-navy-950/40 p-8 sm:p-12 lg:grid-cols-2">
                 <div>
@@ -144,7 +144,7 @@ export function Work() {
       <section className="px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
           <SectionHeading eyebrow="In Their Words" title="What clients are saying" />
-            <Reveal stagger className="mt-16 grid gap-6 lg:grid-cols-3">
+          <Reveal stagger direction="up" className="mt-16 grid gap-6 lg:grid-cols-3">
             {TESTIMONIALS.map((t) => (
               <SpotlightCard key={t.name} className="flex flex-col gap-5 p-8">
                 <span className="font-display text-4xl leading-none text-gold-400/30">“</span>
@@ -170,7 +170,7 @@ export function Work() {
             title="Who we're working with"
             lede="Four engagements, four different sectors — all currently signed and onboarding."
           />
-          <Reveal stagger className="mt-16 grid gap-5 lg:grid-cols-2">
+          <Reveal stagger direction="up" className="mt-16 grid gap-5 lg:grid-cols-2">
             {CLIENTS.map((c) => (
               <SpotlightCard key={c.name} className="flex items-center gap-4 p-6">
                 <ClientMark initials={c.initials} tone={c.tone} />
@@ -192,7 +192,7 @@ export function Work() {
       <section className="px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
           <SectionHeading eyebrow="Sectors We Serve" title="Built to work across industries" />
-          <Reveal stagger className="mt-12 flex flex-wrap gap-3">
+          <Reveal stagger direction="scale" className="mt-12 flex flex-wrap gap-3">
             {SECTORS.map(([label, icon]) => (
               <div
                 key={label}

@@ -66,7 +66,7 @@ export function Contact() {
       <section className="px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site grid items-start gap-14 lg:grid-cols-2">
           {/* Left: contact info */}
-          <Reveal>
+          <Reveal direction="left">
             <Eyebrow>Get in Touch</Eyebrow>
             <h2 className="h-display mb-7 text-[clamp(24px,2.8vw,32px)]">Tell us where growth feels stuck.</h2>
             <div className="grid gap-4">
@@ -94,7 +94,7 @@ export function Contact() {
           </Reveal>
 
           {/* Right: form */}
-          <Reveal>
+          <Reveal direction="right">
             <div className="gradient-border p-1.5">
               <div className="rounded-[14px] bg-navy-950/40 p-8 sm:p-10">
               <Eyebrow>Start a Growth Audit</Eyebrow>
@@ -204,12 +204,12 @@ export function Contact() {
       {/* TEAM */}
       <section className="border-y border-navy-700 bg-navy-900 px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
-          <Reveal className="mb-16 max-w-[680px]">
+          <Reveal direction="blur" className="mb-16 max-w-[680px]">
             <Eyebrow>The Team</Eyebrow>
             <h2 className="h-display text-[clamp(28px,3.6vw,46px)]">Small team, real capacity</h2>
           </Reveal>
 
-          <Reveal className="mb-6">
+          <Reveal direction="scale" className="mb-6">
             <SpotlightCard className="flex flex-col items-center gap-6 p-7 sm:flex-row sm:text-left">
               <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full font-display text-[22px] font-semibold text-navy-950" style={{ background: 'linear-gradient(135deg,#e6b400,#1a2c4a)' }}>
                 YA
@@ -224,7 +224,7 @@ export function Contact() {
             </SpotlightCard>
           </Reveal>
 
-          <Reveal stagger className="grid gap-6 lg:grid-cols-2">
+          <Reveal stagger direction="up" className="grid gap-6 lg:grid-cols-2">
             <SpotlightCard className="p-8">
               <div className="card-icon">
                 <svg className="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>

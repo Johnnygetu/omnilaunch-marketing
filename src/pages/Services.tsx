@@ -97,7 +97,7 @@ export function Services() {
       {/* 01 Growth Audits */}
       <section className="px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site grid items-start gap-14 lg:grid-cols-2">
-          <Reveal>
+          <Reveal direction="left">
             <Eyebrow>01 · Diagnose</Eyebrow>
             <h2 className="h-display mb-4 text-[clamp(24px,2.8vw,34px)]">Growth Audits &amp; Business Diagnostics</h2>
             <p className="lede">
@@ -113,7 +113,7 @@ export function Services() {
               ))}
             </ul>
           </Reveal>
-          <Reveal stagger className="flex flex-wrap gap-3 self-start lg:pt-2">
+          <Reveal stagger direction="scale" className="flex flex-wrap gap-3 self-start lg:pt-2">
             {AUDIT_PILLS.map((p) => (
               <div key={p} className="rounded-full border border-navy-700 px-5 py-3 text-sm text-ink-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500 hover:text-ink-0">
                 {p}
@@ -126,7 +126,7 @@ export function Services() {
       {/* 02 Brand Strategy */}
       <section className="border-y border-navy-700 bg-navy-900 px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site grid items-start gap-14 lg:grid-cols-2">
-          <Reveal className="order-2 lg:order-2">
+          <Reveal direction="right" className="order-2 lg:order-2">
             <Eyebrow>02 · Position</Eyebrow>
             <h2 className="h-display mb-4 text-[clamp(24px,2.8vw,34px)]">Brand Strategy &amp; Positioning</h2>
             <p className="lede">
@@ -134,7 +134,7 @@ export function Services() {
               market — from messaging to full rebrands.
             </p>
           </Reveal>
-          <Reveal stagger className="order-1 grid gap-5 sm:grid-cols-2 lg:order-1">
+          <Reveal stagger direction="up" className="order-1 grid gap-5 sm:grid-cols-2 lg:order-1">
             {BRAND_CARDS.map((c) => (
               <SpotlightCard key={c.title} className="p-8">
                 <h3 className="mb-2.5 text-lg">{c.title}</h3>
@@ -148,12 +148,12 @@ export function Services() {
       {/* 03 Content */}
       <section className="px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
-          <Reveal className="mb-16 max-w-[680px]">
+          <Reveal direction="blur" className="mb-16 max-w-[680px]">
             <Eyebrow>03 · Build Trust</Eyebrow>
             <h2 className="h-display mb-5 text-[clamp(28px,3.6vw,46px)]">Content &amp; Creative Services</h2>
             <p className="lede">Content that communicates value and builds trust before the sales conversation even starts.</p>
           </Reveal>
-          <Reveal stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal stagger direction="up" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CONTENT_CARDS.map((c) => (
               <SpotlightCard key={c.title} className="p-8">
                 <div className="card-icon"><CardIcon name={c.icon} /></div>
@@ -168,12 +168,12 @@ export function Services() {
       {/* 04 Lead Gen */}
       <section className="border-y border-navy-700 bg-navy-900 px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
-          <Reveal className="mb-16 max-w-[680px]">
+          <Reveal direction="blur" className="mb-16 max-w-[680px]">
             <Eyebrow>04 · Acquire</Eyebrow>
             <h2 className="h-display mb-5 text-[clamp(28px,3.6vw,46px)]">Lead Generation &amp; Customer Acquisition</h2>
             <p className="lede">Systems that consistently generate qualified leads — not one-off campaigns.</p>
           </Reveal>
-          <Reveal stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal stagger direction="up" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {LEAD_CARDS.map((c) => (
               <SpotlightCard key={c.title} className="p-7">
                 <h3 className="mb-2.5 text-lg">{c.title}</h3>
@@ -187,7 +187,7 @@ export function Services() {
       {/* 05 CRM */}
       <section className="px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site grid items-center gap-14 lg:grid-cols-2">
-          <Reveal>
+          <Reveal direction="left">
             <Eyebrow>05 · Organize</Eyebrow>
             <h2 className="h-display mb-4 text-[clamp(24px,2.8vw,34px)]">CRM &amp; Growth Systems</h2>
             <p className="lede">
@@ -195,7 +195,7 @@ export function Services() {
               between a call, an email, and a WhatsApp thread.
             </p>
           </Reveal>
-          <Reveal>
+          <Reveal direction="right">
             <ul className="space-y-0">
               {CRM_LIST.map((t) => (
                 <li key={t} className="flex gap-3.5 border-b border-navy-700 py-3.5 text-[15px] text-ink-300 last:border-b-0">
@@ -211,12 +211,12 @@ export function Services() {
       {/* 06 Analytics */}
       <section className="border-y border-navy-700 bg-navy-900 px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
-          <Reveal className="mb-16 max-w-[680px]">
+          <Reveal direction="blur" className="mb-16 max-w-[680px]">
             <Eyebrow>06 · Measure</Eyebrow>
             <h2 className="h-display mb-5 text-[clamp(28px,3.6vw,46px)]">Analytics &amp; Performance Reporting</h2>
             <p className="lede">Helping businesses make data-driven decisions instead of guessing what's working.</p>
           </Reveal>
-          <Reveal>
+          <Reveal direction="scale">
             <div className="gradient-border p-1.5">
               <div className="flex flex-wrap overflow-hidden rounded-[14px]">
                 {ANALYTICS.map(([b, s], i) => (

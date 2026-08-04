@@ -5,9 +5,9 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { CtaBand } from '@/components/CtaBand';
 import { Trajectory } from '@/components/Trajectory';
 import { AnimatedCounter } from '@/components/AnimatedCounter';
-
 import { SpotlightCard } from '@/components/SpotlightCard';
 import { Marquee } from '@/components/Marquee';
+import { OmniRoute } from '@/components/OmniRoute';
 
 const PROBLEMS = [
   { title: 'No Visibility', desc: "Word-of-mouth only reaches so far — customers now search and compare online first.", icon: 'search' },
@@ -21,13 +21,6 @@ const SERVICES = [
   { title: 'Lead Generation', desc: 'Outreach, paid search, SEO, and landing pages built to convert.', icon: 'rocket', num: '02' },
   { title: 'CRM & Analytics', desc: 'A working system to track leads, deals, and conversion — HubSpot, Zoho, or Looker Studio.', icon: 'database', num: '03' },
   { title: 'Content & Branding', desc: 'Social management, brand identity, and content that builds trust.', icon: 'sparkles', num: '04' },
-];
-
-const WAYPOINTS = [
-  { tag: '01 · Observe', title: 'Research', desc: 'Growth audit, customer interviews, and data collection.' },
-  { tag: '02 · Map', title: 'Landscape', desc: 'Customer journey, competitors, opportunities, bottlenecks.' },
-  { tag: '03 · Navigate', title: 'Strategy', desc: 'Positioning, acquisition plan, and systems design.' },
-  { tag: '04 · Ignite', title: 'Execution', desc: 'Campaigns, lead generation, CRM, and optimization.' },
 ];
 
 const STATS = [
@@ -63,28 +56,28 @@ export function Home() {
       <header className="relative mesh-bg overflow-hidden px-6 pb-28 pt-[150px] text-center sm:px-8 lg:px-14 lg:pt-[180px]">
         <Trajectory />
         <div className="container-site relative z-[2]">
-          <Reveal>
+          <Reveal direction="down" duration={0.7}>
             <div className="eyebrow eyebrow-center">Addis Ababa, Ethiopia · Growth &amp; Lead Generation</div>
           </Reveal>
-          <Reveal delay={80}>
+          <Reveal direction="blur" delay={120} duration={1}>
             <h1 className="h-display mx-auto mb-6 max-w-[920px] text-[clamp(38px,5.2vw,72px)]">
               Most Ethiopian businesses are growing <em className="not-italic text-gradient-gold">blind.</em>
               <br />
               We build the systems that fix that.
             </h1>
           </Reveal>
-          <Reveal delay={160}>
+          <Reveal direction="up" delay={200} duration={0.9}>
             <p className="lede mx-auto">
               Real growth systems, not guesswork — lead generation, CRM, and reporting built to convert.
             </p>
           </Reveal>
-          <Reveal delay={240}>
+          <Reveal direction="scale" delay={280} duration={0.8}>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Button to="/contact">Start a Growth Audit →</Button>
               <Button to="/work" variant="ghost">See Our Work</Button>
             </div>
           </Reveal>
-          <Reveal delay={320}>
+          <Reveal direction="blur" delay={360} duration={1}>
             <div className="mx-auto mt-16 grid max-w-[640px] grid-cols-2 gap-x-8 gap-y-6 border-t border-navy-700 pt-8 sm:grid-cols-4">
               {STATS.map((s) => (
                 <div key={s.label}>
@@ -113,7 +106,7 @@ export function Home() {
             title={<>Referrals aren't a <span className="text-gradient-gold">growth strategy.</span></>}
             lede="Without visibility, tracking, or data, growth becomes a matter of luck instead of a repeatable system."
           />
-          <Reveal stagger className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal stagger direction="up" className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PROBLEMS.map((p) => (
               <SpotlightCard key={p.title} className="relative p-8">
                 <span className="absolute left-0 top-8 bottom-8 w-0.5 rounded bg-amber-400/50" />
@@ -134,7 +127,7 @@ export function Home() {
             title={<>Services built for <span className="text-gradient-gold">measurable growth.</span></>}
             lede="From diagnosis to execution — we build the full system, not just the campaign."
           />
-          <Reveal stagger className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal stagger direction="up" className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s) => (
               <SpotlightCard key={s.title} className="group p-8">
                 <div className="mb-5 flex items-center justify-between">
@@ -146,7 +139,7 @@ export function Home() {
               </SpotlightCard>
             ))}
           </Reveal>
-          <Reveal>
+          <Reveal direction="up" delay={150}>
             <div className="mt-12">
               <Button to="/services" variant="ghost">View all services →</Button>
             </div>
@@ -170,7 +163,7 @@ export function Home() {
       {/* ============ CASE STUDY TEASER ============ */}
       <section className="border-y border-navy-700 bg-navy-900 px-6 py-[120px] sm:px-8 lg:px-14">
         <div className="container-site">
-          <Reveal className="grid items-center gap-14 lg:grid-cols-2">
+          <Reveal direction="scale" className="grid items-center gap-14 lg:grid-cols-2">
             <div>
               <Eyebrow>Case Study</Eyebrow>
               <h2 className="h-display mb-[18px] text-[clamp(26px,3.2vw,38px)]">
@@ -210,34 +203,5 @@ export function Home() {
         </div>
       </section>
     </>
-  );
-}
-
-function OmniRoute() {
-  return (
-    <Reveal className="relative pt-5">
-      <div className="absolute left-0 right-0 top-14 z-0 hidden lg:block">
-        <svg viewBox="0 0 1000 4" preserveAspectRatio="none" className="h-1 w-full overflow-visible">
-          <path d="M0 2 H1000" fill="none" stroke="#25406a" strokeWidth="2" />
-          <path d="M0 2 H1000" fill="none" stroke="#ffcb05" strokeWidth="2" strokeDasharray="2000" strokeDashoffset="2000" className="route-fill" />
-        </svg>
-      </div>
-      <div className="relative z-[1] grid gap-9 lg:grid-cols-4">
-        {WAYPOINTS.map((w, i) => (
-          <div key={w.tag} className="flex flex-col items-start">
-            <div className="mb-6 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-navy-950">
-              <span className="route-node h-3.5 w-3.5 rounded-full border-2 border-navy-600 bg-navy-950 transition-all duration-500 ease-smooth" />
-            </div>
-            <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.1em] text-gold-400">{w.tag}</div>
-            <h3 className="mb-2.5 text-[19px]">{w.title}</h3>
-            <p className="text-sm text-ink-500">{w.desc}</p>
-          </div>
-        ))}
-      </div>
-      <style>{`
-        .is-visible .route-fill { stroke-dashoffset: 0 !important; transition: stroke-dashoffset 1.4s cubic-bezier(.22,.9,.3,1); }
-        .is-visible .route-node { border-color: #ffcb05; background: #ffcb05; box-shadow: 0 0 0 6px rgba(255,203,5,.15); }
-      `}</style>
-    </Reveal>
   );
 }
