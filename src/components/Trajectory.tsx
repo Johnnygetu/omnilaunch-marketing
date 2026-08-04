@@ -7,13 +7,13 @@ gsap.registerPlugin(ScrollTrigger);
 export function Trajectory() {
   const containerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
-  const dotRef = useRef<SVGCircleElement>(null);
+  const globeRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
     const path = pathRef.current;
-    const dot = dotRef.current;
-    if (!container || !path || !dot) return;
+    const globe = globeRef.current;
+    if (!container || !path || !globe) return;
 
     const length = path.getTotalLength();
     gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
@@ -27,19 +27,18 @@ export function Trajectory() {
         delay: 0.2,
       });
 
-      // 2. Animate rocket dot smoothly along SVG path using GSAP loop
+      // 2. Animate glowing globe smoothly along SVG path using GSAP loop
       const obj = { progress: 0 };
       gsap.to(obj, {
         progress: 1,
-        duration: 8,
+        duration: 6,
         repeat: -1,
         ease: 'none',
-        delay: 1.5,
+        delay: 0.5,
         onUpdate: () => {
           const pt = path.getPointAtLength(obj.progress * length);
-          dot.setAttribute('cx', pt.x.toString());
-          dot.setAttribute('cy', pt.y.toString());
-          dot.style.opacity = obj.progress > 0.02 && obj.progress < 0.98 ? '1' : '0';
+          globe.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+          globe.style.opacity = obj.progress > 0.01 && obj.progress < 0.99 ? '1' : '0';
         },
       });
 
@@ -62,12 +61,26 @@ export function Trajectory() {
   return (
     <div ref={containerRef} className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
       <svg viewBox="0 0 1280 560" preserveAspectRatio="none" width="100%" height="100%">
+        <defs>
+          <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffe066" stopOpacity="0.9" />
+            <stop offset="40%" stopColor="#ffcb05" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#ffcb05" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
         <path
           ref={pathRef}
           className="trajectory-path"
           d="M -40 480 C 220 420, 380 300, 560 260 S 900 120, 1220 60"
         />
-        <circle ref={dotRef} className="trajectory-dot" r="5" fill="#ffe066" />
+
+        {/* Simple Glowing Globe */}
+        <g ref={globeRef} className="trajectory-globe" style={{ opacity: 0 }}>
+          <circle r="12" fill="url(#globeGlow)" />
+          <circle r="5" fill="#ffe066" />
+        </g>
+
         <g className="trail-dust">
           <circle cx="180" cy="440" r="1.4" fill="#ffcb05" />
           <circle cx="340" cy="360" r="1.1" fill="#ffcb05" />

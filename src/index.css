@@ -190,11 +190,8 @@ body {
   stroke-dashoffset: 1400;
   animation: draw 2.6s cubic-bezier(0.22, 0.9, 0.3, 1) forwards 0.3s;
 }
-.trajectory-dot {
-  fill: #ffe066;
-  offset-path: path('M -40 480 C 220 420, 380 300, 560 260 S 900 120, 1220 60');
-  animation: flypath 6s linear infinite 2.6s;
-  opacity: 0;
+.trajectory-globe {
+  transition: opacity 0.3s ease;
 }
 .trail-dust circle {
   animation: twinkle 3.4s ease-in-out infinite;
